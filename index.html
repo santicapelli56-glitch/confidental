@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<!--
+  ConfiDental — mockup de outreach en frío (Ticca Mkt)
+  DIRECCIÓN DE DISEÑO: C — Cálido Familiar (barrio Little Havana, bilingüe, clientela cercana)
+  HERO: tipo (iv) Full-bleed con overlay — duotono cálido, copy ASIMÉTRICO anclado a la izquierda
+        (no centrado) + card flotante de confianza, para evitar el patrón "hero centrado" genérico.
+  SECCIÓN FIRMA: "Un consultorio para toda la familia" — tarjetas por generación (peques / adultos /
+        mayores). Distinta de builds anteriores de Dirección C (que usaron "como en casa" y journey
+        numerado 01-04) y del slider antes/después usado en un build de Dirección B.
+  SECCIONES Y ORDEN (9, de 11 posibles — silueta no-default):
+    1. Header fijo          2. Hero (iv asimétrico)      3. Banda de confianza / stats
+    4. Familia (firma)       5. Servicios                 6. Sobre la Dra. Gonzalez
+    7. Galería de sonrisas   8. Turnos (placeholder)       9. FAQ honesto
+    10. Ubicación y horarios 11. CTA final + Footer
+  Idiomas: ES/EN via data-lang-content + toggle. Registro: español neutro caribeño (no voseo).
+  Fotos: stock genérico de /images (mockup tags) — todas marcadas <!-- REEMPLAZAR --> para
+  sustituir por fotos reales del consultorio, la doctora y pacientes.
+-->
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConfiDental — Dra. Sutnamis Gonzalez | Little Havana, Miami</title>
+<meta name="description" content="Cuidado dental cálido y cercano para toda la familia en el corazón de la Calle Ocho, Miami. Atención en español e inglés.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%234C7A5E'/%3E%3Cpath d='M11 12c0-2.2 2-3.5 5-3.5s5 1.3 5 3.5c0 1.6-.6 2-1 4.2-.4 2.2-.7 5.3-2.3 5.3-1.3 0-1.3-2.6-1.7-4.3-.4-1.7-1.9-1.7-2.3 0-.4 1.7-.4 4.3-1.7 4.3-1.6 0-1.9-3.1-2.3-5.3-.4-2.2-1-2.6-1-4.2z' fill='%23FBF6EE'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF6EE;
+    --surface:#FFFFFF;
+    --ink:#2B2620;
+    --muted:#7C7365;
+    --primary:#4C7A5E;
+    --primary-dark:#365945;
+    --primary-light:#DCE9E0;
+    --accent:#E08A5B;
+    --accent-light:#F6E1CE;
+    --line:#E9E0D2;
+    --radius:22px;
+    --radius-sm:14px;
+    --shadow-sm:0 2px 10px rgba(43,38,32,.06);
+    --shadow-md:0 12px 32px rgba(43,38,32,.10);
+    --shadow-lg:0 24px 60px rgba(43,38,32,.14);
+    --maxw:1200px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Nunito Sans',sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:'Quicksand',sans-serif;font-weight:700;margin:0;letter-spacing:-.01em;color:var(--ink)}
+  p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:1rem}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{padding:96px 0}
+  @media (max-width:780px){ section{padding:64px 0} }
+  .eyebrow{
+    display:inline-block;
+    font-family:'Nunito Sans',sans-serif;
+    font-weight:800;
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--primary);
+    margin-bottom:14px;
+  }
+  .eyebrow.on-dark{color:var(--accent-light)}
+  h2.headline{font-size:clamp(1.9rem,3.4vw,2.7rem);max-width:640px}
+  .lede{color:var(--muted);font-size:1.08rem;max-width:520px;margin-top:16px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 28px;border-radius:100px;
+    font-weight:700;font-size:.98rem;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-accent:hover{background:#c96f42;transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--primary);transform:translateY(-2px)}
+  .btn-ghost.on-dark{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+  .btn-ghost.on-dark:hover{background:rgba(255,255,255,.24)}
+  .btn svg{width:18px;height:18px;flex-shrink:0}
+
+  /* language toggle */
+  [data-lang-content]{ }
+  html[data-lang="es"] [data-lang-content="en"]{display:none}
+  html[data-lang="en"] [data-lang-content="es"]{display:none}
+  .lang-toggle{display:flex;border:2px solid var(--line);border-radius:100px;padding:3px;gap:2px}
+  .lang-toggle button{padding:6px 12px;border-radius:100px;font-weight:800;font-size:.78rem;letter-spacing:.03em;color:var(--muted)}
+  .lang-toggle button.active{background:var(--primary);color:#fff}
+
+  /* scroll reveal */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .rv.in{opacity:1;transform:translateY(0)}
+  noscript .rv{opacity:1}
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    padding:20px 0;
+    transition:padding .3s ease, background .3s ease, box-shadow .3s ease;
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  header.scrolled{background:rgba(251,246,238,.92);backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.35rem}
+  .logo svg{width:38px;height:38px;flex-shrink:0}
+  .logo span.brand-sub{display:block;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:.6rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+  nav.primary-nav{display:flex;align-items:center;gap:28px}
+  nav.primary-nav a{font-weight:700;font-size:.94rem;color:var(--ink);position:relative;padding:4px 0}
+  nav.primary-nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:width .25s ease}
+  nav.primary-nav a:hover::after{width:100%}
+  .header-actions{display:flex;align-items:center;gap:14px}
+  .phone-chip{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;color:var(--primary-dark)}
+  .phone-chip svg{width:18px;height:18px}
+  .hamburger{display:none;flex-direction:column;gap:5px;width:26px;padding:6px}
+  .hamburger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s ease, opacity .25s ease}
+  .mobile-nav{
+    position:fixed;inset:0;background:var(--bg);z-index:190;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;
+    transform:translateY(-100%);transition:transform .35s ease;
+  }
+  .mobile-nav.open{transform:translateY(0)}
+  .mobile-nav a{font-family:'Quicksand',sans-serif;font-size:1.6rem;font-weight:700}
+  .mobile-nav .btn{margin-top:10px}
+  body.nav-open{overflow:hidden}
+
+  @media (max-width:920px){
+    nav.primary-nav{display:none}
+    .header-actions .btn{display:none}
+    .hamburger{display:flex}
+  }
+
+  /* ===== HERO (tipo iv, asimétrico) ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:flex-end;
+    padding:140px 0 100px;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-2;
+    background-image:url('images/hero-clinical.webp'); /* REEMPLAZAR: foto real del consultorio o de la Dra. Gonzalez */
+    background-size:cover;background-position:center 20%;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(100deg, rgba(43,38,32,.88) 0%, rgba(54,89,69,.82) 38%, rgba(224,138,91,.42) 72%, rgba(224,138,91,.28) 100%);
+  }
+  .hero-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .hero-copy{max-width:600px;color:#fff}
+  .hero-copy h1{color:#fff;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.08}
+  .hero-copy .lede{color:rgba(255,255,255,.86);max-width:480px;font-size:1.12rem}
+  .hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .hero-float-card{
+    background:rgba(255,255,255,.96);
+    border-radius:var(--radius);
+    padding:22px 26px;
+    box-shadow:var(--shadow-lg);
+    display:flex;flex-direction:column;gap:12px;
+    min-width:230px;
+    transform:translateY(6px);
+  }
+  .hfc-row{display:flex;align-items:center;gap:10px}
+  .hfc-row svg{width:20px;height:20px;color:var(--accent);flex-shrink:0}
+  .hfc-stars{color:#E0A83B;font-size:1rem;letter-spacing:1px}
+  .hfc-title{font-weight:800;font-size:1.05rem}
+  .hfc-sub{color:var(--muted);font-size:.86rem}
+  @media (max-width:780px){
+    .hero{padding:120px 0 60px;min-height:auto;align-items:stretch}
+    .hero-grid{flex-direction:column;align-items:flex-start}
+    .hero-float-card{width:100%}
+  }
+
+  /* ===== TRUST / STATS BAND ===== */
+  .trust-band{background:var(--primary-dark);color:#fff;padding:48px 0}
+  .trust-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;text-align:center}
+  .trust-item{flex:1;min-width:130px}
+  .trust-num{font-family:'Quicksand',sans-serif;font-weight:700;font-size:2.4rem;color:#fff}
+  .trust-label{font-size:.85rem;color:rgba(255,255,255,.75);margin-top:4px;font-weight:700;letter-spacing:.02em}
+  .trust-divider{width:1px;background:rgba(255,255,255,.18);align-self:stretch}
+  @media (max-width:700px){ .trust-divider{display:none} .trust-grid{gap:28px 40px} .trust-item{min-width:40%} }
+
+  /* ===== FAMILIA (firma) ===== */
+  .familia{background:var(--bg)}
+  .familia-head{max-width:660px;margin:0 auto 56px;text-align:center}
+  .familia-head .eyebrow{display:block}
+  .familia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media (max-width:860px){ .familia-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto} }
+  .familia-card{
+    background:var(--surface);border-radius:var(--radius);padding:34px 28px;
+    box-shadow:var(--shadow-sm);border:1px solid var(--line);
+    transition:transform .3s ease, box-shadow .3s ease;
+    position:relative;overflow:hidden;
+  }
+  .familia-card:nth-child(2){transform:translateY(-14px)}
+  .familia-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+  .familia-card:nth-child(2):hover{transform:translateY(-20px)}
+  .familia-icon{
+    width:60px;height:60px;border-radius:50%;
+    background:var(--primary-light);display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .familia-icon svg{width:30px;height:30px;color:var(--primary-dark)}
+  .familia-card:nth-child(2) .familia-icon{background:var(--accent-light)}
+  .familia-card:nth-child(2) .familia-icon svg{color:var(--accent)}
+  .familia-card h3{font-size:1.25rem;margin-bottom:10px}
+  .familia-card p{color:var(--muted);font-size:.96rem}
+
+  /* ===== SERVICIOS ===== */
+  .servicios{background:var(--surface)}
+  .serv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+  .serv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  @media (max-width:980px){ .serv-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .serv-grid{grid-template-columns:1fr} }
+  .serv-card{
+    background:var(--bg);border-radius:var(--radius-sm);padding:26px 22px;
+    border:1px solid var(--line);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .serv-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);background:#fff}
+  .serv-card svg{width:32px;height:32px;color:var(--primary);margin-bottom:14px}
+  .serv-card h4{font-size:1.02rem;margin-bottom:6px}
+  .serv-card p{color:var(--muted);font-size:.88rem}
+  .serv-card.highlight{
+    grid-column:span 2;
+    background:var(--primary);color:#fff;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .serv-card.highlight svg{color:var(--accent-light)}
+  .serv-card.highlight h4{color:#fff;font-size:1.15rem}
+  .serv-card.highlight p{color:rgba(255,255,255,.82)}
+  @media (max-width:560px){ .serv-card.highlight{grid-column:span 1} }
+
+  /* ===== SOBRE LA DOCTORA ===== */
+  .doctora{background:var(--bg)}
+  .doc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+  @media (max-width:860px){ .doc-grid{grid-template-columns:1fr;gap:32px} }
+  .doc-photo-wrap{position:relative}
+  .doc-photo{
+    width:min(340px,100%);aspect-ratio:1/1;border-radius:50%;object-fit:cover;
+    border:8px solid var(--surface);box-shadow:var(--shadow-lg);margin:0 auto;
+  }
+  .doc-badge{
+    position:absolute;bottom:8px;right:calc(50% - 170px + 8px);
+    background:var(--accent);color:#fff;border-radius:100px;
+    padding:10px 18px;font-weight:800;font-size:.82rem;box-shadow:var(--shadow-md);
+    display:flex;align-items:center;gap:6px;
+  }
+  @media (max-width:860px){ .doc-badge{right:calc(50% - 170px + 8px)} }
+  .doc-copy h2{margin-bottom:6px}
+  .doc-name-sub{color:var(--muted);font-weight:700;font-size:.95rem;margin-bottom:18px;display:block}
+  .doc-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .pill{
+    background:var(--surface);border:1px solid var(--line);border-radius:100px;
+    padding:9px 16px;font-size:.86rem;font-weight:700;display:flex;align-items:center;gap:7px;
+  }
+  .pill svg{width:15px;height:15px;color:var(--primary)}
+
+  /* ===== GALERIA ===== */
+  .galeria{background:var(--surface)}
+  .gal-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+  @media (max-width:780px){ .gal-grid{grid-template-columns:1fr} }
+  .gal-item{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+  .gal-item img{width:100%;height:100%;object-fit:cover;min-height:260px}
+  .gal-cap{
+    position:absolute;left:0;right:0;bottom:0;padding:18px 22px;
+    background:linear-gradient(0deg, rgba(43,38,32,.78), transparent);
+    color:#fff;font-weight:700;font-size:.92rem;
+  }
+
+  /* ===== TURNOS ===== */
+  .turnos{background:var(--primary-light)}
+  .turnos-box{
+    background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow-md);
+    display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;
+  }
+  @media (max-width:860px){ .turnos-box{grid-template-columns:1fr} }
+  .turnos-side{background:var(--primary);color:#fff;padding:44px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .turnos-side h2{color:#fff}
+  .turnos-side p{color:rgba(255,255,255,.85);font-size:.96rem}
+  .turnos-side .phone-chip{color:#fff;font-size:1.05rem;margin-top:8px}
+  .turnos-form{padding:44px}
+  .f-row{margin-bottom:18px}
+  .f-row label{display:block;font-weight:700;font-size:.86rem;margin-bottom:7px}
+  .f-row input,.f-row select{
+    width:100%;padding:13px 15px;border-radius:var(--radius-sm);border:1.5px solid var(--line);
+    background:var(--bg);transition:border-color .2s ease;
+  }
+  .f-row input:focus,.f-row select:focus{border-color:var(--primary);outline:none}
+  .f-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:480px){ .f-two{grid-template-columns:1fr} }
+  .turnos-form .btn{width:100%;justify-content:center;margin-top:6px}
+  .confirm-box{display:none;text-align:center;padding:20px 0}
+  .confirm-box.show{display:block}
+  .confirm-box svg{width:52px;height:52px;color:var(--primary);margin:0 auto 14px}
+  .confirm-box h3{margin-bottom:8px}
+  .confirm-box p{color:var(--muted)}
+
+  /* ===== FAQ ===== */
+  .faq{background:var(--bg)}
+  .faq-list{max-width:760px;margin:0 auto}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:22px 4px;text-align:left;font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.05rem;
+  }
+  .faq-q svg{width:20px;height:20px;flex-shrink:0;color:var(--primary);transition:transform .3s ease}
+  .faq-item.open .faq-q svg{transform:rotate(180deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a-inner{padding:0 4px 22px;color:var(--muted);max-width:640px}
+
+  /* ===== UBICACION ===== */
+  .ubicacion{background:var(--surface)}
+  .ubi-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+  @media (max-width:860px){ .ubi-grid{grid-template-columns:1fr} }
+  .ubi-info{display:flex;flex-direction:column;gap:22px;justify-content:center}
+  .ubi-row{display:flex;gap:14px;align-items:flex-start}
+  .ubi-row svg{width:24px;height:24px;color:var(--primary);flex-shrink:0;margin-top:2px}
+  .ubi-row h4{font-size:1rem;margin-bottom:4px}
+  .ubi-row p{color:var(--muted);font-size:.94rem}
+  .ubi-map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);min-height:320px;border:1px solid var(--line)}
+  .ubi-map iframe{width:100%;height:100%;min-height:320px;border:0}
+
+  /* ===== CTA FINAL ===== */
+  .cta-final{
+    background:linear-gradient(120deg, var(--primary-dark), var(--primary));
+    color:#fff;text-align:center;padding:90px 0;
+  }
+  .cta-final h2{color:#fff;font-size:clamp(1.8rem,3.6vw,2.6rem);max-width:640px;margin:0 auto}
+  .cta-final .lede{color:rgba(255,255,255,.85);margin:16px auto 34px;max-width:520px}
+  .cta-final .hero-ctas{justify-content:center}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink);color:rgba(255,255,255,.72);padding:56px 0 28px}
+  .foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-brand{max-width:320px}
+  .foot-brand .logo{color:#fff}
+  .foot-brand p{margin-top:14px;font-size:.92rem;color:rgba(255,255,255,.55)}
+  .foot-col h5{color:#fff;font-family:'Quicksand',sans-serif;font-size:.92rem;margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase}
+  .foot-col ul{display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:.92rem}
+  .foot-col a:hover{color:#fff}
+  .foot-social{display:flex;gap:12px;margin-top:6px}
+  .foot-social a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:background .2s ease}
+  .foot-social a:hover{background:var(--accent)}
+  .foot-social svg{width:18px;height:18px}
+  .foot-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:rgba(255,255,255,.45)}
+
+  /* ===== STICKY MOBILE CTA ===== */
+  .sticky-mobile{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:150;
+    background:var(--surface);box-shadow:0 -4px 20px rgba(0,0,0,.12);
+    padding:10px 14px;gap:10px;
+  }
+  @media (max-width:780px){ .sticky-mobile{display:flex} body{padding-bottom:0} }
+  .sticky-mobile .btn{flex:1;justify-content:center;padding:13px}
+
+  ::selection{background:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="#inicio" class="logo">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="16" cy="16" r="16" fill="#4C7A5E"/>
+        <path d="M11 12c0-2.2 2-3.5 5-3.5s5 1.3 5 3.5c0 1.6-.6 2-1 4.2-.4 2.2-.7 5.3-2.3 5.3-1.3 0-1.3-2.6-1.7-4.3-.4-1.7-1.9-1.7-2.3 0-.4 1.7-.4 4.3-1.7 4.3-1.6 0-1.9-3.1-2.3-5.3-.4-2.2-1-2.6-1-4.2z" fill="#FBF6EE"/>
+      </svg>
+      <span>ConfiDental<span class="brand-sub" data-lang-content="es">Little Havana, Miami</span><span class="brand-sub" data-lang-content="en">Little Havana, Miami</span></span>
+    </a>
+    <nav class="primary-nav" aria-label="Navegación principal">
+      <a href="#servicios"><span data-lang-content="es">Servicios</span><span data-lang-content="en">Services</span></a>
+      <a href="#familia"><span data-lang-content="es">Familia</span><span data-lang-content="en">Family</span></a>
+      <a href="#doctora"><span data-lang-content="es">La Dra.</span><span data-lang-content="en">The Doctor</span></a>
+      <a href="#faq">FAQ</a>
+      <a href="#ubicacion"><span data-lang-content="es">Ubicación</span><span data-lang-content="en">Location</span></a>
+    </nav>
+    <div class="header-actions">
+      <a class="phone-chip" href="tel:+17865420977">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (786) 542-0977
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button data-set-lang="es" class="active">ES</button>
+        <button data-set-lang="en">EN</button>
+      </div>
+      <a href="#turnos" class="btn btn-primary">
+        <span data-lang-content="es">Agendar</span><span data-lang-content="en">Book now</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#servicios" class="mobile-link"><span data-lang-content="es">Servicios</span><span data-lang-content="en">Services</span></a>
+  <a href="#familia" class="mobile-link"><span data-lang-content="es">Familia</span><span data-lang-content="en">Family</span></a>
+  <a href="#doctora" class="mobile-link"><span data-lang-content="es">La Dra.</span><span data-lang-content="en">The Doctor</span></a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#ubicacion" class="mobile-link"><span data-lang-content="es">Ubicación</span><span data-lang-content="en">Location</span></a>
+  <a class="phone-chip" href="tel:+17865420977">(786) 542-0977</a>
+  <a href="#turnos" class="btn btn-primary mobile-link">
+    <span data-lang-content="es">Agendar cita</span><span data-lang-content="en">Book a visit</span>
+  </a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-copy rv">
+      <span class="eyebrow on-dark" data-lang-content="es">CONFIDENTAL · CALLE OCHO, MIAMI</span>
+      <span class="eyebrow on-dark" data-lang-content="en">CONFIDENTAL · CALLE OCHO, MIAMI</span>
+      <h1>
+        <span data-lang-content="es">Tu sonrisa, cuidada como en familia.</span>
+        <span data-lang-content="en">Your smile, cared for like family.</span>
+      </h1>
+      <p class="lede">
+        <span data-lang-content="es">Atención dental cálida y cercana en el corazón de la Calle Ocho — en español y en inglés, para cada generación de tu casa.</span>
+        <span data-lang-content="en">Warm, welcoming dental care in the heart of Calle Ocho — in Spanish and English, for every generation in your home.</span>
+      </p>
+      <div class="hero-ctas">
+        <a href="tel:+17865420977" class="btn btn-accent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-lang-content="es">Llamar ahora</span><span data-lang-content="en">Call now</span>
+        </a>
+        <a href="#turnos" class="btn btn-ghost on-dark">
+          <span data-lang-content="es">Agendar cita</span><span data-lang-content="en">Book a visit</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-float-card rv">
+      <div class="hfc-row">
+        <span class="hfc-stars">★★★★★</span>
+      </div>
+      <div>
+        <div class="hfc-title">4.9 <span data-lang-content="es">de 5</span><span data-lang-content="en">/ 5</span></div>
+        <div class="hfc-sub"><span data-lang-content="es">+31 reseñas en Google</span><span data-lang-content="en">31+ Google reviews</span></div>
+      </div>
+      <div class="hfc-row" style="border-top:1px solid var(--line);padding-top:12px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6 6-6"/><path d="M12 2v12"/></svg>
+        <span class="hfc-sub" style="font-weight:700;color:var(--ink)"><span data-lang-content="es">Se habla español</span><span data-lang-content="en">Se habla español</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST / STATS ================= -->
+<section class="trust-band">
+  <div class="wrap trust-grid rv">
+    <div class="trust-item">
+      <div class="trust-num" data-counter data-target="4.9" data-decimal="1">0</div>
+      <div class="trust-label"><span data-lang-content="es">Rating en Google</span><span data-lang-content="en">Google rating</span></div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-num"><span data-counter data-target="31">0</span>+</div>
+      <div class="trust-label"><span data-lang-content="es">Reseñas verificadas</span><span data-lang-content="en">Verified reviews</span></div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-num" data-counter data-target="2">0</div>
+      <div class="trust-label"><span data-lang-content="es">Idiomas — ES / EN</span><span data-lang-content="en">Languages — ES / EN</span></div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-num" style="font-size:1.6rem;line-height:1.6rem">📍</div>
+      <div class="trust-label"><span data-lang-content="es">Calle Ocho, Miami</span><span data-lang-content="en">Calle Ocho, Miami</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAMILIA (firma) ================= -->
+<section class="familia" id="familia">
+  <div class="wrap">
+    <div class="familia-head rv">
+      <span class="eyebrow"><span data-lang-content="es">PARA TODA LA FAMILIA</span><span data-lang-content="en">FOR THE WHOLE FAMILY</span></span>
+      <h2 class="headline" style="margin:0 auto">
+        <span data-lang-content="es">Un consultorio donde caben todas las edades</span>
+        <span data-lang-content="en">One practice, room for every age</span>
+      </h2>
+    </div>
+    <div class="familia-grid">
+      <div class="familia-card rv">
+        <div class="familia-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+        </div>
+        <h3><span data-lang-content="es">Los peques</span><span data-lang-content="en">The little ones</span></h3>
+        <p>
+          <span data-lang-content="es">Primeras visitas sin miedo, con paciencia y mucha paciencia extra para que sonrían tranquilos.</span>
+          <span data-lang-content="en">Fear-free first visits, with patience — and then some — so they smile with ease.</span>
+        </p>
+      </div>
+      <div class="familia-card rv">
+        <div class="familia-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        </div>
+        <h3><span data-lang-content="es">Adultos</span><span data-lang-content="en">Adults</span></h3>
+        <p>
+          <span data-lang-content="es">Chequeos, limpiezas y tratamientos que se acomodan a tu horario de trabajo y de vida.</span>
+          <span data-lang-content="en">Checkups, cleanings and treatments that work around your job and your life.</span>
+        </p>
+      </div>
+      <div class="familia-card rv">
+        <div class="familia-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M9 21v-3M15 21v-3"/></svg>
+        </div>
+        <h3><span data-lang-content="es">Adultos mayores</span><span data-lang-content="en">Seniors</span></h3>
+        <p>
+          <span data-lang-content="es">Cuidado con calma y explicaciones claras, a un ritmo cómodo para cada paciente.</span>
+          <span data-lang-content="en">Unhurried care and clear explanations, at a pace that's comfortable for every patient.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+<!-- REEMPLAZAR: lista de servicios genérica — confirmar tratamientos exactos con la clínica -->
+<section class="servicios" id="servicios">
+  <div class="wrap">
+    <div class="serv-top rv">
+      <div>
+        <span class="eyebrow"><span data-lang-content="es">NUESTROS SERVICIOS</span><span data-lang-content="en">OUR SERVICES</span></span>
+        <h2 class="headline"><span data-lang-content="es">Cuidado dental completo, cerca de ti</span><span data-lang-content="en">Complete dental care, close to home</span></h2>
+      </div>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card highlight rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        <h4><span data-lang-content="es">¿Primera vez con nosotros?</span><span data-lang-content="en">New to ConfiDental?</span></h4>
+        <p><span data-lang-content="es">Tu primera cita incluye una revisión completa para conocer tu sonrisa.</span><span data-lang-content="en">Your first visit includes a full check-up so we get to know your smile.</span></p>
+      </div>
+      <div class="serv-card rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c2 2 4 3 8 3s6-1 8-3M4 12c2-2 4-3 8-3s6 1 8 3M4 12l-1 5M20 12l1 5"/></svg>
+        <h4><span data-lang-content="es">Limpieza y prevención</span><span data-lang-content="en">Cleanings & prevention</span></h4>
+        <p><span data-lang-content="es">Chequeos regulares para cuidar tu salud bucal a largo plazo.</span><span data-lang-content="en">Regular checkups to protect your oral health long-term.</span></p>
+      </div>
+      <div class="serv-card rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h4><span data-lang-content="es">Blanqueamiento</span><span data-lang-content="en">Teeth whitening</span></h4>
+        <p><span data-lang-content="es">Una sonrisa más luminosa para las fotos que sí quieres compartir.</span><span data-lang-content="en">A brighter smile for the photos you actually want to share.</span></p>
+      </div>
+      <div class="serv-card rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M9 15c1 1 5 1 6 0"/></svg>
+        <h4><span data-lang-content="es">Ortodoncia</span><span data-lang-content="en">Orthodontics</span></h4>
+        <p><span data-lang-content="es">Opciones para alinear tu sonrisa a cualquier edad.</span><span data-lang-content="en">Options to straighten your smile at any age.</span></p>
+      </div>
+      <div class="serv-card rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 5h5l-4 4 1.5 6L12 14l-5.5 3L8 11 4 7h5z"/></svg>
+        <h4><span data-lang-content="es">Coronas y puentes</span><span data-lang-content="en">Crowns & bridges</span></h4>
+        <p><span data-lang-content="es">Restauramos dientes dañados para que vuelvan a funcionar bien.</span><span data-lang-content="en">Restoring damaged teeth so they work like they should.</span></p>
+      </div>
+      <div class="serv-card rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+        <h4><span data-lang-content="es">Emergencias dentales</span><span data-lang-content="en">Dental emergencies</span></h4>
+        <p><span data-lang-content="es">Llámanos ante un dolor o golpe — te orientamos de inmediato.</span><span data-lang-content="en">Call us for pain or an injury — we'll guide you right away.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE LA DOCTORA ================= -->
+<section class="doctora" id="doctora">
+  <div class="wrap doc-grid">
+    <div class="doc-photo-wrap rv">
+      <!-- REEMPLAZAR: foto real de la Dra. Sutnamis Gonzalez -->
+      <img class="doc-photo" src="images/about-doctor.webp" alt="Dentista sonriendo junto a un modelo dental, foto ilustrativa">
+      <span class="doc-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M20 6L9 17l-5-5"/></svg>
+        <span data-lang-content="es">Bilingüe</span><span data-lang-content="en">Bilingual</span>
+      </span>
+    </div>
+    <div class="doc-copy rv">
+      <span class="eyebrow"><span data-lang-content="es">CONOCE A TU DENTISTA</span><span data-lang-content="en">MEET YOUR DENTIST</span></span>
+      <h2 class="headline">Dra. Sutnamis Gonzalez</h2>
+      <span class="doc-name-sub"><span data-lang-content="es">Odontóloga general · ConfiDental</span><span data-lang-content="en">General Dentist · ConfiDental</span></span>
+      <p class="lede" style="max-width:520px">
+        <span data-lang-content="es">La Dra. Gonzalez atiende a familias de Little Havana con un trato cercano: explica cada paso, responde en el idioma en que te sientas más cómodo y se toma el tiempo que cada paciente necesita.</span>
+        <span data-lang-content="en">Dr. Gonzalez treats Little Havana families with a personal touch: she explains every step, answers in whichever language feels most comfortable, and takes the time each patient needs.</span>
+      </p>
+      <div class="doc-pills">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6 6-6"/></svg><span data-lang-content="es">Atención en español e inglés</span><span data-lang-content="en">Care in Spanish & English</span></span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6 6-6"/></svg><span data-lang-content="es">Ambiente familiar</span><span data-lang-content="en">Family-friendly environment</span></span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6 6-6"/></svg><span data-lang-content="es">En el corazón de la Calle Ocho</span><span data-lang-content="en">In the heart of Calle Ocho</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<!-- REEMPLAZAR: ambas fotos son ilustrativas — sustituir por casos y pacientes reales de ConfiDental -->
+<section class="galeria">
+  <div class="wrap">
+    <div class="familia-head rv" style="text-align:left;margin-bottom:40px">
+      <span class="eyebrow"><span data-lang-content="es">RESULTADOS QUE HABLAN</span><span data-lang-content="en">RESULTS THAT SPEAK</span></span>
+      <h2 class="headline" style="margin:0"><span data-lang-content="es">Sonrisas reales, cuidado real</span><span data-lang-content="en">Real smiles, real care</span></h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item rv">
+        <img src="images/before-after.webp" alt="Comparación de antes y después de un tratamiento dental, foto ilustrativa">
+        <span class="gal-cap"><span data-lang-content="es">Ejemplo ilustrativo — antes y después</span><span data-lang-content="en">Illustrative example — before & after</span></span>
+      </div>
+      <div class="gal-item rv">
+        <img src="images/gallery-playful.png" alt="Modelo dental educativo, foto ilustrativa">
+        <span class="gal-cap"><span data-lang-content="es">Sonreímos en cada visita</span><span data-lang-content="en">We smile at every visit</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TURNOS ================= -->
+<!-- PRODUCCIÓN: reemplazar este formulario por embed de NexHealth/LocalMed/Calendly según contrate el cliente -->
+<section class="turnos" id="turnos">
+  <div class="wrap">
+    <div class="turnos-box rv">
+      <div class="turnos-side">
+        <span class="eyebrow on-dark"><span data-lang-content="es">RESERVA TU LUGAR</span><span data-lang-content="en">RESERVE YOUR SPOT</span></span>
+        <h2><span data-lang-content="es">Agenda tu cita</span><span data-lang-content="en">Book your visit</span></h2>
+        <p><span data-lang-content="es">Completa el formulario y nuestro equipo te confirma por teléfono o correo. También puedes llamarnos directamente.</span><span data-lang-content="en">Fill out the form and our team will confirm by phone or email. You can also call us directly.</span></p>
+        <a href="tel:+17865420977" class="phone-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (786) 542-0977
+        </a>
+      </div>
+      <div class="turnos-form">
+        <form id="appointmentForm" novalidate>
+          <div class="f-row">
+            <label for="f-name"><span data-lang-content="es">Nombre completo</span><span data-lang-content="en">Full name</span></label>
+            <input id="f-name" name="name" type="text" required autocomplete="name">
+          </div>
+          <div class="f-two">
+            <div class="f-row">
+              <label for="f-phone"><span data-lang-content="es">Teléfono</span><span data-lang-content="en">Phone</span></label>
+              <input id="f-phone" name="phone" type="tel" required autocomplete="tel">
+            </div>
+            <div class="f-row">
+              <label for="f-date"><span data-lang-content="es">Fecha preferida</span><span data-lang-content="en">Preferred date</span></label>
+              <input id="f-date" name="date" type="date" required>
+            </div>
+          </div>
+          <div class="f-row">
+            <label for="f-reason"><span data-lang-content="es">Motivo de la visita</span><span data-lang-content="en">Reason for visit</span></label>
+            <select id="f-reason" name="reason" required></select>
+          </div>
+          <button type="submit" class="btn btn-primary"><span data-lang-content="es">Solicitar cita</span><span data-lang-content="en">Request appointment</span></button>
+        </form>
+        <div class="confirm-box" id="confirmBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+          <h3><span data-lang-content="es">¡Solicitud recibida!</span><span data-lang-content="en">Request received!</span></h3>
+          <p><span data-lang-content="es">Te contactaremos muy pronto para confirmar el horario de tu cita.</span><span data-lang-content="en">We'll reach out shortly to confirm your appointment time.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="familia-head rv">
+      <span class="eyebrow"><span data-lang-content="es">PREGUNTAS FRECUENTES</span><span data-lang-content="en">FREQUENTLY ASKED QUESTIONS</span></span>
+      <h2 class="headline" style="margin:0 auto"><span data-lang-content="es">Lo que la mayoría pregunta antes de venir</span><span data-lang-content="en">What most people ask before visiting</span></h2>
+    </div>
+    <div class="faq-list rv">
+      <div class="faq-item">
+        <button class="faq-q">
+          <span><span data-lang-content="es">¿Van a atenderme en español?</span><span data-lang-content="en">Will I be treated in Spanish?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><span data-lang-content="es">Sí. En ConfiDental atendemos en español y en inglés — puedes elegir el que te resulte más cómodo desde tu primera llamada.</span><span data-lang-content="en">Yes. At ConfiDental we treat patients in both Spanish and English — pick whichever feels more comfortable from your very first call.</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span><span data-lang-content="es">¿Duele el tratamiento?</span><span data-lang-content="en">Does treatment hurt?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><span data-lang-content="es">La mayoría de los procedimientos son mínimamente molestos gracias a anestesia local y técnicas actuales. Siempre te explicamos qué sentirás antes de empezar.</span><span data-lang-content="en">Most procedures cause minimal discomfort thanks to local anesthesia and modern technique. We always explain what you'll feel before we start.</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span><span data-lang-content="es">¿Tienen opciones de pago?</span><span data-lang-content="en">Do you offer payment options?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><span data-lang-content="es">Conversamos las opciones de pago disponibles al momento de agendar tu cita, según el tratamiento que necesites.</span><span data-lang-content="en">We'll walk you through the payment options available when you book, based on the treatment you need.</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span><span data-lang-content="es">¿Puedo llevar a toda la familia, incluidos los niños pequeños?</span><span data-lang-content="en">Can I bring my whole family, including young kids?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><span data-lang-content="es">Claro. Atendemos pacientes de todas las edades, desde la primera visita de un niño hasta el cuidado de los abuelos.</span><span data-lang-content="en">Of course. We see patients of every age — from a child's first visit to caring for grandparents.</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span><span data-lang-content="es">¿Qué debo llevar a mi primera cita?</span><span data-lang-content="en">What should I bring to my first visit?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><span data-lang-content="es">Trae tu identificación y, si tienes, tu historial dental o información de tu seguro. Si no, no te preocupes — te ayudamos a resolverlo ahí mismo.</span><span data-lang-content="en">Bring an ID and, if you have them, your dental history or insurance info. If not, don't worry — we'll help you sort it out on the spot.</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span><span data-lang-content="es">¿Atienden emergencias?</span><span data-lang-content="en">Do you handle emergencies?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><span data-lang-content="es">Sí, llámanos directamente ante un dolor fuerte o un golpe y te orientamos de inmediato sobre los próximos pasos.</span><span data-lang-content="en">Yes — call us directly for sudden pain or an injury and we'll guide you on next steps right away.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UBICACION ================= -->
+<section class="ubicacion" id="ubicacion">
+  <div class="wrap ubi-grid">
+    <div class="ubi-info rv">
+      <span class="eyebrow"><span data-lang-content="es">VISÍTANOS</span><span data-lang-content="en">VISIT US</span></span>
+      <h2 class="headline"><span data-lang-content="es">En el corazón de la Calle Ocho</span><span data-lang-content="en">In the heart of Calle Ocho</span></h2>
+      <div class="ubi-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><h4><span data-lang-content="es">Dirección</span><span data-lang-content="en">Address</span></h4><p>1843 SW 8th St, Miami, FL 33135</p></div>
+      </div>
+      <div class="ubi-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <!-- REEMPLAZAR: confirmar horarios reales del consultorio -->
+        <div>
+          <h4><span data-lang-content="es">Horarios</span><span data-lang-content="en">Hours</span></h4>
+          <p><span data-lang-content="es">Lunes a Viernes: 9:00 am – 6:00 pm</span><span data-lang-content="en">Monday–Friday: 9:00 am – 6:00 pm</span><br><span data-lang-content="es">Sábados: 9:00 am – 1:00 pm</span><span data-lang-content="en">Saturdays: 9:00 am – 1:00 pm</span></p>
+        </div>
+      </div>
+      <div class="ubi-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div><h4><span data-lang-content="es">Teléfono</span><span data-lang-content="en">Phone</span></h4><p><a href="tel:+17865420977">(786) 542-0977</a></p></div>
+      </div>
+      <div class="ubi-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <div><h4>Email</h4><p><a href="mailto:Confidentalsmiles001@gmail.com">Confidentalsmiles001@gmail.com</a></p></div>
+      </div>
+    </div>
+    <div class="ubi-map rv">
+      <!-- REEMPLAZAR: verificar que el iframe cargue correctamente en GitHub Pages -->
+      <iframe src="https://www.google.com/maps?q=1843+SW+8th+St,+Miami,+FL+33135&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación de ConfiDental"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="cta-final">
+  <div class="wrap rv">
+    <h2 style="margin:0 auto"><span data-lang-content="es">Tu próxima sonrisa empieza con una llamada.</span><span data-lang-content="en">Your next smile starts with a phone call.</span></h2>
+    <p class="lede" style="margin-left:auto;margin-right:auto"><span data-lang-content="es">Escríbenos o llámanos — estamos para atenderte en español o en inglés.</span><span data-lang-content="en">Call or reach out — we're here for you in Spanish or English.</span></p>
+    <div class="hero-ctas">
+      <a href="tel:+17865420977" class="btn btn-accent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (786) 542-0977
+      </a>
+      <a href="#turnos" class="btn btn-ghost on-dark"><span data-lang-content="es">Agendar cita</span><span data-lang-content="en">Book a visit</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#inicio" class="logo">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="16" fill="#4C7A5E"/>
+            <path d="M11 12c0-2.2 2-3.5 5-3.5s5 1.3 5 3.5c0 1.6-.6 2-1 4.2-.4 2.2-.7 5.3-2.3 5.3-1.3 0-1.3-2.6-1.7-4.3-.4-1.7-1.9-1.7-2.3 0-.4 1.7-.4 4.3-1.7 4.3-1.6 0-1.9-3.1-2.3-5.3-.4-2.2-1-2.6-1-4.2z" fill="#FBF6EE"/>
+          </svg>
+          <span>ConfiDental</span>
+        </a>
+        <p><span data-lang-content="es">Cuidado dental cálido y cercano para toda la familia, en el corazón de la Calle Ocho.</span><span data-lang-content="en">Warm, close-to-home dental care for the whole family, in the heart of Calle Ocho.</span></p>
+        <div class="foot-social">
+          <!-- Red social real de ConfiDental -->
+          <a href="https://www.facebook.com/confidentalsmiles/" target="_blank" rel="noopener" aria-label="Facebook de ConfiDental">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8.1h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.6 1.6-1.6h1.6V3.2C16.4 3.1 15.3 3 14 3c-2.7 0-4.5 1.6-4.5 4.6v2.1H6.8v3.2h2.7V21h4z"/></svg>
+          </a>
+          <a href="mailto:Confidentalsmiles001@gmail.com" aria-label="Email de ConfiDental">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5><span data-lang-content="es">Enlaces</span><span data-lang-content="en">Links</span></h5>
+        <ul>
+          <li><a href="#servicios"><span data-lang-content="es">Servicios</span><span data-lang-content="en">Services</span></a></li>
+          <li><a href="#doctora"><span data-lang-content="es">La Dra.</span><span data-lang-content="en">The Doctor</span></a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#turnos"><span data-lang-content="es">Agendar</span><span data-lang-content="en">Book now</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5><span data-lang-content="es">Contacto</span><span data-lang-content="en">Contact</span></h5>
+        <ul>
+          <li>1843 SW 8th St, Miami, FL 33135</li>
+          <li><a href="tel:+17865420977">(786) 542-0977</a></li>
+          <li><a href="mailto:Confidentalsmiles001@gmail.com">Confidentalsmiles001@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ConfiDental — Dra. Sutnamis Gonzalez. <span data-lang-content="es">Todos los derechos reservados.</span><span data-lang-content="en">All rights reserved.</span></span>
+      <span data-lang-content="es">Miami, Florida</span><span data-lang-content="en">Miami, Florida</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= STICKY MOBILE CTA ================= -->
+<div class="sticky-mobile">
+  <a href="tel:+17865420977" class="btn btn-ghost">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span data-lang-content="es">Llamar</span><span data-lang-content="en">Call</span>
+  </a>
+  <a href="#turnos" class="btn btn-primary"><span data-lang-content="es">Agendar</span><span data-lang-content="en">Book</span></a>
+</div>
+
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- language toggle ---------- */
+  var reasonOptions = {
+    es: [
+      {v:"limpieza", t:"Limpieza / chequeo"},
+      {v:"dolor", t:"Dolor o emergencia"},
+      {v:"blanqueamiento", t:"Blanqueamiento"},
+      {v:"ortodoncia", t:"Ortodoncia"},
+      {v:"nino", t:"Primera visita de un niño"},
+      {v:"otro", t:"Otro"}
+    ],
+    en: [
+      {v:"limpieza", t:"Cleaning / checkup"},
+      {v:"dolor", t:"Pain or emergency"},
+      {v:"blanqueamiento", t:"Teeth whitening"},
+      {v:"ortodoncia", t:"Orthodontics"},
+      {v:"nino", t:"Child's first visit"},
+      {v:"otro", t:"Other"}
+    ]
+  };
+  var placeholders = {
+    es:{name:"Ej. Maria Perez", phone:"(786) 000-0000"},
+    en:{name:"E.g. Maria Perez", phone:"(786) 000-0000"}
+  };
+
+  function buildReasonOptions(lang){
+    var sel = document.getElementById('f-reason');
+    if(!sel) return;
+    var current = sel.value;
+    sel.innerHTML = "";
+    reasonOptions[lang].forEach(function(opt){
+      var o = document.createElement('option');
+      o.value = opt.v; o.textContent = opt.t;
+      sel.appendChild(o);
+    });
+    if(current) sel.value = current;
+  }
+
+  function setLang(lang){
+    document.documentElement.setAttribute('data-lang', lang);
+    document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+    });
+    var nameInput = document.getElementById('f-name');
+    var phoneInput = document.getElementById('f-phone');
+    if(nameInput) nameInput.placeholder = placeholders[lang].name;
+    if(phoneInput) phoneInput.placeholder = placeholders[lang].phone;
+    buildReasonOptions(lang);
+    try{ localStorage.setItem('cd-lang', lang); }catch(e){}
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+    btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-set-lang')); });
+  });
+
+  var savedLang = 'es';
+  try{ savedLang = localStorage.getItem('cd-lang') || 'es'; }catch(e){}
+  setLang(savedLang);
+
+  /* ---------- header on scroll ---------- */
+  var header = document.getElementById('siteHeader');
+  function onScroll(){
+    if(window.scrollY > 30){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- mobile nav ---------- */
+  var hamburgerBtn = document.getElementById('hamburgerBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  function closeNav(){
+    mobileNav.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('nav-open');
+  }
+  hamburgerBtn.addEventListener('click', function(){
+    var isOpen = mobileNav.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true':'false');
+    document.body.classList.toggle('nav-open', isOpen);
+  });
+  mobileNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeNav);
+  });
+
+  /* ---------- scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.15, rootMargin:"0px 0px -60px 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+  setTimeout(function(){
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }, 2500);
+
+  /* ---------- animated counters ---------- */
+  var counters = document.querySelectorAll('[data-counter]');
+  function animateCounter(el){
+    var target = parseFloat(el.getAttribute('data-target'));
+    var decimals = parseInt(el.getAttribute('data-decimal') || "0", 10);
+    var duration = 1400;
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var val = target * eased;
+      el.textContent = decimals > 0 ? val.toFixed(decimals) : Math.round(val);
+      if(progress < 1) requestAnimationFrame(step);
+      else el.textContent = decimals > 0 ? target.toFixed(decimals) : target;
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window && counters.length){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          animateCounter(entry.target);
+          cio.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.5});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(function(el){
+      var t = parseFloat(el.getAttribute('data-target'));
+      var d = parseInt(el.getAttribute('data-decimal')||"0",10);
+      el.textContent = d>0 ? t.toFixed(d) : t;
+    });
+  }
+  setTimeout(function(){
+    counters.forEach(function(el){
+      if(el.textContent === "0"){
+        var t = parseFloat(el.getAttribute('data-target'));
+        var d = parseInt(el.getAttribute('data-decimal')||"0",10);
+        el.textContent = d>0 ? t.toFixed(d) : t;
+      }
+    });
+  }, 3000);
+
+  /* ---------- FAQ accordion ---------- */
+  var faqPairs = [];
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var content = item.querySelector('.faq-a');
+    var inner = item.querySelector('.faq-a-inner');
+    faqPairs.push({item:item, content:content});
+    item.querySelector('.faq-q').addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqPairs.forEach(function(pair){
+        pair.item.classList.remove('open');
+        pair.content.style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        content.style.maxHeight = inner.offsetHeight + 20 + "px";
+      }
+    });
+  });
+
+  /* ---------- appointment form ---------- */
+  var form = document.getElementById('appointmentForm');
+  var confirmBox = document.getElementById('confirmBox');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    form.style.display = 'none';
+    confirmBox.classList.add('show');
+  });
+
+  /* ---------- smooth scroll for in-page anchors ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length > 1){
+        var target = document.querySelector(id);
+        if(target){
+          e.preventDefault();
+          var headerH = header.offsetHeight;
+          var top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 10;
+          window.scrollTo({top:top, behavior:'smooth'});
+        }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
